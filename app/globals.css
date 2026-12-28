@@ -217,6 +217,11 @@ input, textarea, button { caret-color: var(--olive); }
   object-position: 68% center;
 }
 
+.practice-photo img,
+.page-photo img {
+  object-position: 72% center;
+}
+
 .photo-hero-scrim {
   position: absolute;
   inset: 0;
