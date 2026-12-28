@@ -342,6 +342,20 @@ input, textarea, button { caret-color: var(--olive); }
   color: var(--paper);
 }
 
+.home-section,
+.practice-split,
+.espresso-band,
+#merch,
+#ritual,
+#youtube,
+#manifesto,
+#archive,
+#deck,
+#journal,
+#apparel {
+  scroll-margin-top: 88px;
+}
+
 .home-section { padding: 72px 0 24px; }
 
 .home-section h2,
@@ -828,4 +842,5 @@ input, textarea, button { caret-color: var(--olive); }
   .entries { grid-template-columns: 1fr; }
   .practice-copy { padding: 36px 20px 48px; }
   .page-shell { padding-top: 28px; }
+  .announce p { font-size: 0.78rem; }
 }
