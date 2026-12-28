@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
@@ -34,15 +35,25 @@ export function DailyAffirmation() {
   }
 
   return (
-    <section className="hero" aria-labelledby="daily-heading">
-      <div className="hero-copy">
+    <section className="photo-hero" aria-labelledby="daily-heading">
+      <div className="photo-hero-media">
+        <Image
+          src="/images/hero-ritual.jpg"
+          alt="A linen journal, ceramic mug, and blank affirmation card on a sunlit travertine table"
+          fill
+          priority
+          sizes="100vw"
+        />
+      </div>
+      <div className="photo-hero-scrim" aria-hidden="true" />
+      <div className="photo-hero-copy">
         <h1 id="daily-heading">{current.text}</h1>
         <p className="hero-meta">
           {dateLabel}
           <span aria-hidden="true"> · </span>
           {theme.name}
         </p>
-        <p className="hero-line">Advice worth following. Five quiet minutes a day.</p>
+        <p className="hero-line">Advice worth following. A quiet daily practice.</p>
         <div className="daily-actions">
           <button className="text-button" type="button" onClick={nextQuote}>
             Next quote
@@ -50,21 +61,13 @@ export function DailyAffirmation() {
           <CopyButton text={current.text} />
         </div>
         <div className="hero-asks">
-          <Link className="primary-link" href="/quotes/">
-            Browse daily quotes
+          <Link className="pill-cta" href="/merch/">
+            Explore First Drop
           </Link>
-          <Link className="text-link" href="/merch/">
-            Preview the first drop
+          <Link className="pill-cta pill-cta-ghost" href="/quotes/">
+            Browse Daily Quotes
           </Link>
         </div>
-      </div>
-      <div className="plinth" aria-hidden="true">
-        <div className="linen-card">
-          <p className="linen-brand">Seek Wisdom</p>
-          <p className="linen-quote">{current.text}</p>
-          <p className="linen-foot">Advice Worth Following</p>
-        </div>
-        <div className="stone" />
       </div>
     </section>
   );

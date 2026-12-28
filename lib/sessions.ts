@@ -17,7 +17,7 @@ export const sessions: Session[] = [
     shorts: [
       "I allow peace to find me here.",
       "I do not have to hurry.",
-      "I let the rush of the season pass by me.",
+      "I let the rush of the day pass by me.",
     ],
   },
   {

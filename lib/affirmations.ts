@@ -21,7 +21,7 @@ export const themes: Theme[] = [
 export const affirmations: Affirmation[] = [
   { theme: "peace", text: "I allow peace to find me here." },
   { theme: "peace", text: "I do not have to hurry." },
-  { theme: "peace", text: "I let the rush of the season pass by me." },
+  { theme: "peace", text: "I let the rush of the day pass by me." },
   { theme: "peace", text: "I am still." },
   { theme: "peace", text: "I am present in this quiet moment." },
   { theme: "peace", text: "I am at ease." },

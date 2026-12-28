@@ -9,7 +9,7 @@ const STEPS = [
   },
   {
     title: "Repeat morning and night",
-    text: "Say the line once in the morning and once at night. Five quiet minutes is enough.",
+    text: "Say the line once in the morning and once at night. Let the ten-minute session carry into the day.",
   },
 ];
 
