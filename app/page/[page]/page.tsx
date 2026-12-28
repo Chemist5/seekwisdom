@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveBody, homeHref } from "@/components/Archive";
-import { Sidebar } from "@/components/Sidebar";
 import { pageCount, posts, site } from "@/lib/content";
 
 type Props = { params: Promise<{ page: string }> };
@@ -29,14 +28,12 @@ export default async function PagedHome({ params }: Props) {
     notFound();
   }
   return (
-    <main id="main">
-      <h1 className="sr-only">Seek Wisdom, page {number}</h1>
-      <div className="layout">
-        <div className="with-sidebar">
-          <ArchiveBody posts={posts} page={number} hrefFor={homeHref} />
-          <Sidebar />
-        </div>
-      </div>
+    <main id="main" className="page-shell">
+      <header className="page-head">
+        <h1>Archive</h1>
+        <p>Page {number}</p>
+      </header>
+      <ArchiveBody posts={posts} page={number} hrefFor={homeHref} />
     </main>
   );
 }

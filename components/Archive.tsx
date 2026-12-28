@@ -6,16 +6,19 @@ import type { Entry } from "@/lib/types";
 export function PostCard({ post }: { post: Entry }) {
   return (
     <article className="entry-card">
-      {post.featuredImage ? (
-        <Image
-          className="media"
-          src={post.featuredImage}
-          alt={post.featuredAlt || ""}
-          fill
-          sizes="(max-width: 720px) 100vw, 40vw"
-        />
-      ) : null}
-      <span className="shade" aria-hidden="true" />
+      <Link href={`/${post.slug}/`} className="entry-media">
+        {post.featuredImage ? (
+          <Image
+            className="media"
+            src={post.featuredImage}
+            alt={post.featuredAlt || ""}
+            width={post.featuredWidth || 800}
+            height={post.featuredHeight || 520}
+          />
+        ) : (
+          <span className="media-fallback" />
+        )}
+      </Link>
       <div className="card-copy">
         {post.categories.length > 0 ? (
           <ul className="pills">
@@ -29,6 +32,7 @@ export function PostCard({ post }: { post: Entry }) {
         <h2>
           <Link href={`/${post.slug}/`}>{post.title}</Link>
         </h2>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
       </div>
     </article>
   );
@@ -98,7 +102,7 @@ export function archiveHref(base: string, page: number): string {
 }
 
 export function homeHref(page: number): string {
-  return page <= 1 ? "/" : `/page/${page}/`;
+  return page <= 1 ? "/archive/" : `/page/${page}/`;
 }
 
 export function ResultList({ posts }: { posts: Entry[] }) {

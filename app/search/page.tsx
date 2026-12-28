@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ResultList } from "@/components/Archive";
-import { Sidebar } from "@/components/Sidebar";
 import { searchEntries } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -19,21 +18,18 @@ export default async function SearchPage({ searchParams }: Props) {
   const results = query ? searchEntries(query) : [];
 
   return (
-    <main id="main">
-      <div className="layout">
-        <header className="archive-head">
-          <h1>
-            <span className="kicker">Search</span>
-            {query || "What is it you Seek?"}
-          </h1>
-        </header>
-        <div className="with-sidebar">
-          <div>
-            {query ? <ResultList posts={results} /> : <p className="empty">Type a word to search the blog.</p>}
-          </div>
-          <Sidebar />
-        </div>
-      </div>
+    <main id="main" className="page-shell">
+      <header className="page-head">
+        <h1>{query || "Search"}</h1>
+      </header>
+      <form className="search-form" action="/" method="get" role="search">
+        <label className="sr-only" htmlFor="search-page">
+          Search
+        </label>
+        <input id="search-page" type="search" name="s" placeholder="Search the archive" defaultValue={query} />
+        <button type="submit">Search</button>
+      </form>
+      {query ? <ResultList posts={results} /> : <p className="empty">Type a word to search the archive.</p>}
     </main>
   );
 }

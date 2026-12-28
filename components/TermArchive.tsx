@@ -1,5 +1,4 @@
 import { ArchiveBody } from "@/components/Archive";
-import { Sidebar } from "@/components/Sidebar";
 import type { Entry } from "@/lib/types";
 
 export function TermArchive({
@@ -18,20 +17,13 @@ export function TermArchive({
   hrefFor: (page: number) => string;
 }) {
   return (
-    <main id="main">
-      <div className="layout">
-        <header className="archive-head">
-          <h1>
-            <span className="kicker">{kicker}</span>
-            {title}
-          </h1>
-          {description ? <p>{description}</p> : null}
-        </header>
-        <div className="with-sidebar">
-          <ArchiveBody posts={posts} page={page} hrefFor={hrefFor} />
-          <Sidebar />
-        </div>
-      </div>
+    <main id="main" className="page-shell">
+      <header className="page-head">
+        <p className="quiet-label">{kicker}</p>
+        <h1>{title}</h1>
+        {description ? <p>{description}</p> : null}
+      </header>
+      <ArchiveBody posts={posts} page={page} hrefFor={hrefFor} />
     </main>
   );
 }

@@ -14,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${site.url}/`, lastModified: now },
+    { url: `${site.url}/quotes/` },
+    { url: `${site.url}/youtube/` },
+    { url: `${site.url}/merch/` },
+    { url: `${site.url}/archive/` },
+    { url: `${site.url}/articles/` },
     ...homePages,
     ...posts.map((post) => ({
       url: `${site.url}/${post.slug}/`,

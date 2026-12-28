@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmailForm } from "@/components/EmailForm";
-import { Trending } from "@/components/Trending";
 import { formatDate, getEntry, orderedCategories, pages, posts, site } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,19 +37,15 @@ export default async function EntryPage({ params }: Props) {
   return (
     <main id="main">
       {entry.type === "post" ? (
-        <header className="hero">
-          {entry.featuredImage ? (
-            <Image
-              className="media"
-              src={entry.featuredImage}
-              alt={entry.featuredAlt || ""}
-              fill
-              priority
-              sizes="100vw"
-            />
-          ) : null}
-          <span className="shade" aria-hidden="true" />
-          <div className="hero-copy">
+        <header className="article-hero">
+          <div className="article-hero-copy">
+            <p className="quiet-label">
+              {entry.categories.length > 0
+                ? orderedCategories(entry.categories)
+                    .map((category) => category.name)
+                    .join(", ")
+                : "Archive"}
+            </p>
             <h1>{entry.title}</h1>
             <div className="meta">
               <Link href={`/author/${site.author.slug}/`}>{site.author.name}</Link>
@@ -67,25 +62,36 @@ export default async function EntryPage({ params }: Props) {
               ) : null}
             </div>
           </div>
+          {entry.featuredImage ? (
+            <Image
+              className="article-image"
+              src={entry.featuredImage}
+              alt={entry.featuredAlt || ""}
+              width={entry.featuredWidth || 1000}
+              height={entry.featuredHeight || 668}
+              priority
+            />
+          ) : null}
         </header>
-      ) : null}
+      ) : (
+        <header className="page-head page-shell tight">
+          <h1>{entry.title}</h1>
+        </header>
+      )}
       <article className={entry.type === "page" ? "article-wrap page-content" : "article-wrap"}>
-        <div
-          className="entry-content"
-          dangerouslySetInnerHTML={{ __html: entry.contentHtml }}
-        />
+        <div className="entry-content" dangerouslySetInnerHTML={{ __html: entry.contentHtml }} />
         {entry.slug === "contact" ? (
           <div className="contact-form">
             <EmailForm
               to={site.email}
               subject="Seek Wisdom contact"
-              submitLabel="Submit"
+              submitLabel="Send email"
               fields={["name", "email", "message"]}
             />
           </div>
         ) : null}
         {entry.type === "post" && entry.tags.length > 0 ? (
-          <p className="meta">
+          <p className="meta tag-row">
             {entry.tags.map((tag, index) => (
               <span key={tag.slug}>
                 {index > 0 ? ", " : null}
@@ -95,7 +101,6 @@ export default async function EntryPage({ params }: Props) {
           </p>
         ) : null}
       </article>
-      <Trending />
     </main>
   );
 }

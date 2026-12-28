@@ -32,19 +32,19 @@ export function EmailForm({
     <form onSubmit={onSubmit}>
       {fields.includes("name") ? (
         <label className="field">
-          Name *
+          Name
           <input name="name" required autoComplete="name" />
         </label>
       ) : null}
       {fields.includes("email") ? (
         <label className="field">
-          Email *
+          Email
           <input name="email" type="email" required autoComplete="email" />
         </label>
       ) : null}
       {fields.includes("message") ? (
         <label className="field">
-          Message *
+          Message
           <textarea name="message" required rows={6} />
         </label>
       ) : null}
