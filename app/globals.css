@@ -219,7 +219,7 @@ input, textarea, button { caret-color: var(--olive); }
 
 .practice-photo img,
 .page-photo img {
-  object-position: 72% center;
+  object-position: 62% center;
 }
 
 .photo-hero-scrim {
@@ -436,7 +436,13 @@ input, textarea, button { caret-color: var(--olive); }
   background: var(--linen);
 }
 
-.practice-photo { min-height: 420px; }
+.practice-photo {
+  position: sticky;
+  top: 74px;
+  align-self: start;
+  height: calc(100vh - 74px);
+  min-height: 520px;
+}
 
 .practice-copy {
   padding: 56px max(24px, calc((100vw - 1120px) / 2)) 56px 48px;
@@ -845,6 +851,13 @@ input, textarea, button { caret-color: var(--olive); }
   .goods-grid,
   .practice-split,
   .entries { grid-template-columns: 1fr; }
+  .practice-photo {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
   .practice-copy { padding: 36px 20px 48px; }
   .page-shell { padding-top: 28px; }
   .announce p { font-size: 0.78rem; }
