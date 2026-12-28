@@ -12,7 +12,7 @@ export const sessions: Session[] = [
     slug: "i-am-at-peace",
     theme: "Peace",
     title: "I Am at Peace",
-    hook: "When the season gets loud, you can still come back to a quiet place inside.",
+    hook: "When the day gets loud, you can still come back to a quiet place inside.",
     thumbnail: "I Am at Peace",
     shorts: [
       "I allow peace to find me here.",
@@ -24,7 +24,7 @@ export const sessions: Session[] = [
     slug: "i-am-worthy",
     theme: "Self-Worth",
     title: "I Am Worthy",
-    hook: "Your worth is not a score you have to earn before the year ends.",
+    hook: "Your worth is not a score you have to earn.",
     thumbnail: "I Am Worthy",
     shorts: [
       "I love myself, just as I am.",
@@ -48,7 +48,7 @@ export const sessions: Session[] = [
     slug: "i-begin-again",
     theme: "Fresh Start",
     title: "I Begin Again",
-    hook: "A new year does not ask you to become someone else. It only asks you to begin.",
+    hook: "A new chapter does not ask you to become someone else. It only asks you to begin.",
     thumbnail: "I Begin Again",
     shorts: [
       "I allow myself a fresh start.",

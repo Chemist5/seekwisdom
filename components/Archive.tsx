@@ -20,6 +20,10 @@ export function PostCard({ post }: { post: Entry }) {
         )}
       </Link>
       <div className="card-copy">
+        <h2>
+          <Link href={`/${post.slug}/`}>{post.title}</Link>
+        </h2>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
         {post.categories.length > 0 ? (
           <ul className="pills">
             {orderedCategories(post.categories).map((category) => (
@@ -29,10 +33,6 @@ export function PostCard({ post }: { post: Entry }) {
             ))}
           </ul>
         ) : null}
-        <h2>
-          <Link href={`/${post.slug}/`}>{post.title}</Link>
-        </h2>
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
       </div>
     </article>
   );

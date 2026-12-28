@@ -5,8 +5,8 @@ export function SessionList() {
     <ol className="session-list">
       {sessions.map((session) => (
         <li key={session.slug} className="session">
-          <p className="session-theme">{session.theme}</p>
           <h3>{session.title}</h3>
+          <p className="session-theme">{session.theme}</p>
           <p className="session-hook">{session.hook}</p>
           <p className="session-status">Launching soon on YouTube</p>
           <ul className="short-lines">

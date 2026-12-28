@@ -14,7 +14,7 @@ export type Affirmation = {
 export const themes: Theme[] = [
   { id: "peace", name: "Peace", line: "A quiet place to come back to." },
   { id: "self-worth", name: "Self-Worth", line: "Worth that does not need a score." },
-  { id: "money", name: "Steady with Money", line: "A calm mind for spending season." },
+  { id: "money", name: "Steady with Money", line: "A calm mind for money." },
   { id: "fresh-start", name: "Fresh Start", line: "A gentle way to begin again." },
 ];
 
@@ -79,13 +79,50 @@ export function affirmationsFor(theme: ThemeId): Affirmation[] {
   return affirmations.filter((item) => item.theme === theme);
 }
 
-export function dayIndex(date: Date, length = affirmations.length): number {
-  const start = Date.UTC(date.getFullYear(), 0, 0);
-  const now = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-  const day = Math.floor((now - start) / 86400000);
-  return ((day % length) + length) % length;
+export const FALLBACK_ZONE = "America/Los_Angeles";
+
+export function visitorTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || FALLBACK_ZONE;
+  } catch {
+    return FALLBACK_ZONE;
+  }
 }
 
-export function affirmationForDate(date: Date): Affirmation {
-  return affirmations[dayIndex(date)];
+export function zonedParts(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    weekday: "long",
+  }).formatToParts(date);
+  const read = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return {
+    year: Number(read("year")),
+    month: Number(read("month")),
+    day: Number(read("day")),
+    weekday: read("weekday"),
+  };
+}
+
+export function formatZonedDate(date: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+export function dayIndex(date: Date, length = affirmations.length, timeZone = FALLBACK_ZONE): number {
+  const { year, month, day } = zonedParts(date, timeZone);
+  const start = Date.UTC(year, 0, 0);
+  const now = Date.UTC(year, month - 1, day);
+  const dayOfYear = Math.floor((now - start) / 86400000);
+  return ((dayOfYear % length) + length) % length;
+}
+
+export function affirmationForDate(date: Date, timeZone = FALLBACK_ZONE): Affirmation {
+  return affirmations[dayIndex(date, affirmations.length, timeZone)];
 }

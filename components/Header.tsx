@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 const NAV = [
   { href: "/quotes/", label: "Daily Quotes" },
   { href: "/youtube/", label: "YouTube" },
-  { href: "/merch/", label: "Merch" },
+  { href: "/merch/", label: "Goods" },
   { href: "/archive/", label: "Archive" },
   { href: "/about/", label: "About" },
 ];
@@ -23,6 +23,9 @@ function isCurrent(pathname: string, href: string) {
       pathname.startsWith("/tag/") ||
       pathname.startsWith("/author/")
     );
+  }
+  if (href === "/merch/") {
+    return pathname === "/merch/" || pathname === "/goods/";
   }
   return pathname === href || pathname.startsWith(href);
 }
@@ -57,11 +60,7 @@ export function Header({ name }: { name: string }) {
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
-          <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
-            <rect y="0" width="18" height="1.7" rx="1" fill="currentColor" />
-            <rect y="6.15" width="18" height="1.7" rx="1" fill="currentColor" />
-            <rect y="12.3" width="18" height="1.7" rx="1" fill="currentColor" />
-          </svg>
+          <span className="menu-bars" aria-hidden="true" />
         </button>
       </div>
     </header>

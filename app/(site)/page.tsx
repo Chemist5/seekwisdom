@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandBand } from "@/components/BrandBand";
 import { ChannelSlot } from "@/components/ChannelSlot";
 import { DailyAffirmation } from "@/components/DailyAffirmation";
-import { MerchPreview } from "@/components/MerchPreview";
+import { GoodsShowcase } from "@/components/GoodsShowcase";
+import { PracticeRitual } from "@/components/PracticeRitual";
+import { RitualStrip } from "@/components/RitualStrip";
 import { SessionList } from "@/components/SessionList";
-import { themes } from "@/lib/affirmations";
 import { posts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Seek Wisdom: Advice Worth Following" },
-  description: "Daily affirmations, calm YouTube sessions, and a quiet archive from Seek Wisdom.",
+  description: "Daily affirmations, calm YouTube sessions, and quiet ritual goods from Seek Wisdom.",
   alternates: { canonical: "/" },
 };
 
@@ -20,23 +22,23 @@ export default function HomePage() {
     <main id="main">
       <div className="home">
         <DailyAffirmation />
+        <RitualStrip />
 
-        <section className="home-section" id="quotes">
-          <h2>Daily quotes</h2>
-          <p>Four themes. First person. Present tense. Copy a line and keep it close.</p>
-          <ul className="theme-links">
-            {themes.map((theme) => (
-              <li key={theme.id}>
-                <Link href="/quotes/">{theme.name}</Link>
-                <span>{theme.line}</span>
-              </li>
-            ))}
-          </ul>
+        <section className="home-section" id="merch">
+          <h2>Goods</h2>
+          <p>First drop in the works. Preview only. Nothing is for sale yet.</p>
+          <GoodsShowcase />
           <p>
-            <Link className="text-link" href="/quotes/">
-              Browse all quotes
+            <Link className="text-link" href="/merch/">
+              Preview the first drop
             </Link>
           </p>
+        </section>
+
+        <section className="home-section" id="ritual">
+          <h2>How a 5-minute practice works</h2>
+          <p>A short daily rhythm. One line. Ten quiet minutes. Morning and night.</p>
+          <PracticeRitual />
         </section>
 
         <section className="home-section" id="youtube">
@@ -51,16 +53,7 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section className="home-section" id="merch">
-          <h2>Merch</h2>
-          <p>First drop in the works. Preview only.</p>
-          <MerchPreview />
-          <p>
-            <Link className="text-link" href="/merch/">
-              View the preview
-            </Link>
-          </p>
-        </section>
+        <BrandBand />
 
         <section className="home-section" id="archive">
           <h2>Archive</h2>

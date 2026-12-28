@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChannelSlot } from "@/components/ChannelSlot";
+import { PracticeRitual } from "@/components/PracticeRitual";
 import { SessionList } from "@/components/SessionList";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function YoutubePage() {
         <h1>YouTube</h1>
         <p>Faceless, calm affirmation sessions. Warm voice. Soft music. Slow visuals.</p>
       </header>
+      <PracticeRitual />
       <ChannelSlot />
       <SessionList />
     </main>

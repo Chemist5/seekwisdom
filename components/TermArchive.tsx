@@ -19,9 +19,8 @@ export function TermArchive({
   return (
     <main id="main" className="page-shell">
       <header className="page-head">
-        <p className="quiet-label">{kicker}</p>
         <h1>{title}</h1>
-        {description ? <p>{description}</p> : null}
+        <p>{description || kicker}</p>
       </header>
       <ArchiveBody posts={posts} page={page} hrefFor={hrefFor} />
     </main>

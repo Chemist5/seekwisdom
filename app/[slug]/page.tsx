@@ -39,13 +39,6 @@ export default async function EntryPage({ params }: Props) {
       {entry.type === "post" ? (
         <header className="article-hero">
           <div className="article-hero-copy">
-            <p className="quiet-label">
-              {entry.categories.length > 0
-                ? orderedCategories(entry.categories)
-                    .map((category) => category.name)
-                    .join(", ")
-                : "Archive"}
-            </p>
             <h1>{entry.title}</h1>
             <div className="meta">
               <Link href={`/author/${site.author.slug}/`}>{site.author.name}</Link>

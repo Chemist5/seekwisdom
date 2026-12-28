@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/quotes/` },
     { url: `${site.url}/youtube/` },
     { url: `${site.url}/merch/` },
+    { url: `${site.url}/goods/` },
     { url: `${site.url}/archive/` },
     { url: `${site.url}/articles/` },
     ...homePages,
