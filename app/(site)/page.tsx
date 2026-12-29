@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DailyCard } from "@/components/DailyCard";
+import { MorningSetPhoto } from "@/components/MorningSetPhoto";
 import { ShopGrid } from "@/components/ShopGrid";
 import { pacificToday } from "@/lib/today";
 
@@ -48,24 +49,10 @@ export default function HomePage() {
 
       <section className="goods-band" aria-labelledby="set-heading">
         <div className="section-inner morning-set is-centered">
-          <div className="morning-set-photo">
-            <picture>
-              <source media="(max-width: 720px)" srcSet="/images/products/morning-set-800.webp" type="image/webp" />
-              <img
-                src="/images/products/morning-set.webp"
-                alt="The Seek Wisdom deck and Daily Notebook side by side"
-                width={1800}
-                height={674}
-              />
-            </picture>
-          </div>
+          <MorningSetPhoto />
           <div className="morning-set-copy">
             <h2 id="set-heading">The Morning Set</h2>
             <p className="lead">The deck and the Daily Notebook, made to sit together.</p>
-            <p>Draw one card and set it on the oak stand.</p>
-            <p>Write one line in the notebook.</p>
-            <p>Carry that line into the day.</p>
-            <p className="soon-pill ink">Coming soon</p>
             <p>
               <Link className="text-link" href="/morning-set/">
                 See the Morning Set
