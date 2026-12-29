@@ -366,8 +366,7 @@ input, textarea, button { caret-color: var(--olive); }
 
 .practice-home-photo img,
 .product-photo img,
-.product-page-photo img,
-.card-board img {
+.product-page-photo img {
   display: block;
   width: 100%;
   height: auto;
@@ -484,6 +483,13 @@ input, textarea, button { caret-color: var(--olive); }
   margin: 8px 0 24px;
 }
 
+.shop-shelves {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
 .theme-chip {
   border: 1px solid var(--sand);
   background: transparent;
@@ -492,6 +498,15 @@ input, textarea, button { caret-color: var(--olive); }
   min-height: 44px;
   font: inherit;
   cursor: pointer;
+}
+
+.shop-shelves .theme-chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 .theme-chip.is-on {
@@ -543,7 +558,18 @@ input, textarea, button { caret-color: var(--olive); }
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 36px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.product-page-photo,
+.product-page-photo picture,
+.product-page-photo img {
+  height: 100%;
+}
+
+.product-page-photo img {
+  object-fit: cover;
+  min-height: 420px;
 }
 
 .product-line { font-size: 1.2rem; }
@@ -558,7 +584,67 @@ input, textarea, button { caret-color: var(--olive); }
 .crumb { margin: 0 0 16px; }
 .crumb a { text-decoration: none; }
 
-.card-board { margin: 28px 0 0; }
+.card-gallery { margin-top: 48px; }
+
+.card-gallery h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.card-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.print-card {
+  margin: 0;
+  min-height: 280px;
+  padding: 22px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fbf7f0;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(30, 20, 10, 0.08);
+}
+
+.print-card img { width: 28px; height: auto; }
+
+.print-card-pillar {
+  margin: 10px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+.print-card-front {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.print-card-brand {
+  margin: auto 0 0;
+  padding-top: 18px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--walnut);
+}
+
+.print-card figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4a433b;
+}
 
 .entries {
   display: grid;
@@ -914,13 +1000,14 @@ input, textarea, button { caret-color: var(--olive); }
 .sunrise-hero-bg {
   position: absolute;
   inset: 0;
-  object-position: 62% 50%;
+  object-position: 58% 72%;
 }
 
 .sunrise-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 14, 9, 0.62) 0%, rgba(20, 14, 9, 0.28) 28%, rgba(20, 14, 9, 0.2) 48%, rgba(20, 14, 9, 0.62) 100%);
+  background:
+    linear-gradient(180deg, rgba(16, 11, 8, 0.82) 0%, rgba(16, 11, 8, 0.58) 26%, rgba(16, 11, 8, 0.42) 48%, rgba(16, 11, 8, 0.78) 100%);
 }
 
 .sunrise-copy {
@@ -943,6 +1030,7 @@ input, textarea, button { caret-color: var(--olive); }
   letter-spacing: -0.015em;
   color: #fbf7f0;
   text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(16, 11, 8, 0.55);
 }
 
 .sunrise-copy p {
@@ -1003,7 +1091,7 @@ input, textarea, button { caret-color: var(--olive); }
 .soon-pill,
 .goods-note,
 .coming-soon {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .daily-meta { margin-top: 16px; color: #4a433b; }
@@ -1020,7 +1108,10 @@ input, textarea, button { caret-color: var(--olive); }
 .goods-band h2,
 .why-band h2,
 .page-head h1,
-.read-block h2 {
+.read-block h2,
+.morning-set h2,
+.card-gallery h2 {
+  font-family: var(--serif);
   font-weight: 400;
 }
 
@@ -1155,7 +1246,13 @@ input, textarea, button { caret-color: var(--olive); }
 
 .why-band img { width: 64px; height: auto; }
 
-.why-band h2 { margin: 0; color: var(--paper); font-size: clamp(2rem, 5vw, 3rem); }
+.why-band h2 {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
 
 .why-band p {
   margin: 16px 0 0;
@@ -1255,10 +1352,16 @@ input, textarea, button { caret-color: var(--olive); }
 
 .practice-deck h2,
 .practice-row h2 {
-  margin: 8px 0 0;
+  margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.practice-deck p,
+.practice-row p {
+  margin: 0;
 }
 
 .practice-row {
@@ -1272,7 +1375,10 @@ input, textarea, button { caret-color: var(--olive); }
 .about-photo { margin: 0 0 28px; }
 .about-photo img { width: 100%; height: auto; border-radius: 6px; }
 
-.about-block { margin-top: 28px; max-width: 40rem; }
+.about-block {
+  margin: 28px auto 0;
+  max-width: 40rem;
+}
 
 .about-block h2 {
   margin: 0 0 8px;
@@ -1364,20 +1470,33 @@ input, textarea, button { caret-color: var(--olive); }
   gap: 24px;
 }
 
-.morning-set-photo {
-  display: grid;
-  gap: 12px;
-}
-
 .morning-set-photo img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
   border-radius: 4px;
 }
 
-.morning-set-pair { margin-top: 28px; }
+.morning-set-copy h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.morning-set-copy p { margin: 0 0 10px; }
+
+.studio-strip {
+  margin: 40px 0 0;
+}
+
+.studio-strip img {
+  display: block;
+  width: 100%;
+  height: min(42vw, 360px);
+  object-fit: cover;
+  object-position: 50% 58%;
+}
 
 .steps,
 .why-points {
@@ -1406,7 +1525,26 @@ input, textarea, button { caret-color: var(--olive); }
 
 @media (min-width: 900px) {
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .morning-set { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+  .morning-set { grid-template-columns: 1.35fr 0.75fr; gap: 36px; }
+  .morning-set.is-centered { align-items: center; }
+  .morning-set.is-top { align-items: start; }
   .steps, .why-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .today-bottom-inner { grid-template-columns: 0.8fr 1fr; align-items: start; }
+  .today-bottom-inner {
+    width: min(860px, 100%);
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .card-gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .print-card { min-height: 340px; }
+}
+
+@media (max-width: 899px) {
+  .product-page-photo,
+  .product-page-photo picture,
+  .product-page-photo img {
+    height: auto;
+  }
+  .product-page-photo img { min-height: 0; }
 }

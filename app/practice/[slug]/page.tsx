@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CardGallery } from "@/components/CardGallery";
 import { ProductPicture } from "@/components/ProductPicture";
 import { getProduct, products } from "@/lib/products";
 
@@ -44,19 +45,9 @@ export default async function ProductPage({ params }: Props) {
             ))}
           </ul>
           <p className="soon-pill ink">Coming soon</p>
-          <p>No price yet.</p>
-          {product.slug === "deck" ? (
-            <figure className="card-board">
-              <img
-                src="/images/products/card-system.webp"
-                alt="Seek Wisdom card fronts, backs, linen box, and oak stand"
-                width={1600}
-                height={1959}
-              />
-            </figure>
-          ) : null}
         </div>
       </article>
+      {product.slug === "deck" ? <CardGallery /> : null}
     </main>
   );
 }

@@ -16,7 +16,7 @@ export function ShopGrid() {
 
   return (
     <div>
-      <div className="theme-row" role="tablist" aria-label="Shop shelves">
+      <div className="theme-row shop-shelves" role="tablist" aria-label="Shop shelves">
         {SHELVES.map((item) => (
           <button
             key={item}

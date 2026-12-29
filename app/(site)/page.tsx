@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DailyCard } from "@/components/DailyCard";
-import { ProductPicture } from "@/components/ProductPicture";
 import { ShopGrid } from "@/components/ShopGrid";
-import { products } from "@/lib/products";
 import { pacificToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +14,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const { card, dateLabel } = pacificToday();
-  const deck = products[0];
-  const notebook = products[1];
 
   return (
     <main id="main" className="home-main">
@@ -51,12 +47,19 @@ export default function HomePage() {
       </section>
 
       <section className="goods-band" aria-labelledby="set-heading">
-        <div className="section-inner morning-set">
+        <div className="section-inner morning-set is-centered">
           <div className="morning-set-photo">
-            <ProductPicture src={deck.image} src800={deck.image800} alt={deck.alt} priority />
-            <ProductPicture src={notebook.image} src800={notebook.image800} alt={notebook.alt} />
+            <picture>
+              <source media="(max-width: 720px)" srcSet="/images/products/morning-set-800.webp" type="image/webp" />
+              <img
+                src="/images/products/morning-set.webp"
+                alt="The Seek Wisdom deck and Daily Notebook side by side"
+                width={1800}
+                height={674}
+              />
+            </picture>
           </div>
-          <div>
+          <div className="morning-set-copy">
             <h2 id="set-heading">The Morning Set</h2>
             <p className="lead">The deck and the Daily Notebook, made to sit together.</p>
             <p>Draw one card and set it on the oak stand.</p>
@@ -91,6 +94,18 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
+
+      <figure className="studio-strip">
+        <picture>
+          <source media="(max-width: 720px)" srcSet="/images/hero/ritual-800.webp" type="image/webp" />
+          <img
+            src="/images/hero/ritual.webp"
+            alt="A morning table with a cup, a blank card on an oak stand, and a linen notebook"
+            width={1600}
+            height={900}
+          />
+        </picture>
+      </figure>
 
       <section className="home-section" aria-labelledby="why-heading">
         <div className="section-inner">
