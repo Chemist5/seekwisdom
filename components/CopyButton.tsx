@@ -17,7 +17,7 @@ export function CopyButton({ text }: { text: string }) {
 
   return (
     <button className="text-button" type="button" onClick={copy}>
-      {copied ? "Copied" : "Copy quote"}
+      {copied ? "Copied" : "Copy this line"}
     </button>
   );
 }

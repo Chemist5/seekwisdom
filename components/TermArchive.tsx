@@ -1,5 +1,6 @@
 import { ArchiveBody } from "@/components/Archive";
 import type { Entry } from "@/lib/types";
+import { cleanText } from "@/lib/text";
 
 export function TermArchive({
   kicker,
@@ -19,8 +20,8 @@ export function TermArchive({
   return (
     <main id="main" className="page-shell">
       <header className="page-head">
-        <h1>{title}</h1>
-        <p>{description || kicker}</p>
+        <h1>{cleanText(title)}</h1>
+        <p>{cleanText(description || kicker)}</p>
       </header>
       <ArchiveBody posts={posts} page={page} hrefFor={hrefFor} />
     </main>

@@ -1,0 +1,376 @@
+{
+  "deck": "Seek Wisdom Daily Affirmations",
+  "cards_total": 52,
+  "pillars": [
+    "Clarity",
+    "Calm",
+    "Courage",
+    "Gratitude"
+  ],
+  "cards": [
+    {
+      "number": "01",
+      "pillar": "Clarity",
+      "front": "I choose one thing that matters today, and I give it my full attention.",
+      "front_italic": null,
+      "back": "What is the one thing that would make today feel clear?"
+    },
+    {
+      "number": "02",
+      "pillar": "Clarity",
+      "front": "I can slow down long enough to see what really matters.",
+      "front_italic": "slow down",
+      "back": "Before you start, take one breath and name your top priority."
+    },
+    {
+      "number": "03",
+      "pillar": "Clarity",
+      "front": "My mind gets quiet when I stop trying to hold everything at once.",
+      "front_italic": null,
+      "back": "What can you set down today so your mind has room?"
+    },
+    {
+      "number": "04",
+      "pillar": "Clarity",
+      "front": "I make simple decisions, and I trust myself to adjust as I go.",
+      "front_italic": null,
+      "back": "Which decision have you been putting off? Write the simplest next step."
+    },
+    {
+      "number": "05",
+      "pillar": "Clarity",
+      "front": "I do not need every answer. I only need the next right step.",
+      "front_italic": "next right step",
+      "back": "What is the next right step, even if it is small?"
+    },
+    {
+      "number": "06",
+      "pillar": "Clarity",
+      "front": "I let go of noise that does not help me live well.",
+      "front_italic": null,
+      "back": "Which notification, worry, or opinion can you ignore today?"
+    },
+    {
+      "number": "07",
+      "pillar": "Clarity",
+      "front": "I know what I value, and I let that guide my choices.",
+      "front_italic": null,
+      "back": "What do you value most, and does today's plan match it?"
+    },
+    {
+      "number": "08",
+      "pillar": "Clarity",
+      "front": "I say no to good things and yes to the right things.",
+      "front_italic": "right things",
+      "back": "What good thing can you say no to this week?"
+    },
+    {
+      "number": "09",
+      "pillar": "Clarity",
+      "front": "Clear thinking starts with one honest question.",
+      "front_italic": null,
+      "back": "What is one honest question you need to ask yourself today?"
+    },
+    {
+      "number": "10",
+      "pillar": "Clarity",
+      "front": "I focus on what I can do today, not on every what if.",
+      "front_italic": null,
+      "back": "What is one thing in your control that you can do before noon?"
+    },
+    {
+      "number": "11",
+      "pillar": "Clarity",
+      "front": "I write it down, and my thoughts fall into place.",
+      "front_italic": null,
+      "back": "Write three lines about what is on your mind. What stands out?"
+    },
+    {
+      "number": "12",
+      "pillar": "Clarity",
+      "front": "I trust the quiet voice that knows what is true for me.",
+      "front_italic": null,
+      "back": "Sit quietly for one minute. What does your quiet voice say?"
+    },
+    {
+      "number": "13",
+      "pillar": "Clarity",
+      "front": "I keep my plans simple, and I follow through on them.",
+      "front_italic": null,
+      "back": "Pick one plan for today and decide when you will do it."
+    },
+    {
+      "number": "14",
+      "pillar": "Calm",
+      "front": "I breathe in slowly, and I let the rush pass through me.",
+      "front_italic": "pass through me",
+      "back": "Take three slow breaths. Let each exhale be longer than the inhale."
+    },
+    {
+      "number": "15",
+      "pillar": "Calm",
+      "front": "I do not have to hurry to be worthy of this day.",
+      "front_italic": null,
+      "back": "Where are you rushing today, and what happens if you slow down?"
+    },
+    {
+      "number": "16",
+      "pillar": "Calm",
+      "front": "Stillness is not wasted time. It is where I come back to myself.",
+      "front_italic": "come back to myself",
+      "back": "Sit still for two minutes with nothing to do. Notice how you feel."
+    },
+    {
+      "number": "17",
+      "pillar": "Calm",
+      "front": "I can pause before I react, and that pause is my strength.",
+      "front_italic": null,
+      "back": "Think of one moment today when you can pause before you answer."
+    },
+    {
+      "number": "18",
+      "pillar": "Calm",
+      "front": "I let go of what I cannot control, one breath at a time.",
+      "front_italic": null,
+      "back": "Name one thing you cannot control. Breathe out and let it rest."
+    },
+    {
+      "number": "19",
+      "pillar": "Calm",
+      "front": "My shoulders soften, my jaw relaxes, and I am here.",
+      "front_italic": null,
+      "back": "Drop your shoulders, unclench your jaw, and feel your feet on the floor."
+    },
+    {
+      "number": "20",
+      "pillar": "Calm",
+      "front": "I move at a steady pace, and steady is fast enough.",
+      "front_italic": "fast enough",
+      "back": "What would your morning look like if you moved ten percent slower?"
+    },
+    {
+      "number": "21",
+      "pillar": "Calm",
+      "front": "I am allowed to rest before everything is done.",
+      "front_italic": null,
+      "back": "When will you take a real break today, even a short one?"
+    },
+    {
+      "number": "22",
+      "pillar": "Calm",
+      "front": "Patience grows in me each time I choose to wait with grace.",
+      "front_italic": null,
+      "back": "Where could a little patience make today easier?"
+    },
+    {
+      "number": "23",
+      "pillar": "Calm",
+      "front": "I meet this moment as it is, without pushing it away.",
+      "front_italic": null,
+      "back": "What is true right now? Can you let it be, just for a moment?"
+    },
+    {
+      "number": "24",
+      "pillar": "Calm",
+      "front": "Quiet mornings give me a calm I can carry all day.",
+      "front_italic": null,
+      "back": "What is one quiet thing you can do before the day gets loud?"
+    },
+    {
+      "number": "25",
+      "pillar": "Calm",
+      "front": "I release yesterday, and I begin again with a clear heart.",
+      "front_italic": "clear heart",
+      "back": "Is there something from yesterday you are ready to release?"
+    },
+    {
+      "number": "26",
+      "pillar": "Calm",
+      "front": "Peace is something I practice, not something I wait for.",
+      "front_italic": null,
+      "back": "What small practice helps you feel peaceful? Do it this morning."
+    },
+    {
+      "number": "27",
+      "pillar": "Courage",
+      "front": "I can do hard things, one honest step at a time.",
+      "front_italic": null,
+      "back": "What hard thing is waiting for you? What is the first honest step?"
+    },
+    {
+      "number": "28",
+      "pillar": "Courage",
+      "front": "I speak the truth kindly, even when my voice shakes.",
+      "front_italic": null,
+      "back": "Is there a truth you need to say today? How can you say it kindly?"
+    },
+    {
+      "number": "29",
+      "pillar": "Courage",
+      "front": "Fear can come along, but it does not get to drive.",
+      "front_italic": "drive",
+      "back": "What would you do today if fear were only a passenger?"
+    },
+    {
+      "number": "30",
+      "pillar": "Courage",
+      "front": "I show up before I feel ready, and that is brave.",
+      "front_italic": null,
+      "back": "Where can you show up today before you feel fully ready?"
+    },
+    {
+      "number": "31",
+      "pillar": "Courage",
+      "front": "I face what is in front of me instead of looking away.",
+      "front_italic": null,
+      "back": "What have you been avoiding? Look at it for one minute."
+    },
+    {
+      "number": "32",
+      "pillar": "Courage",
+      "front": "I ask for what I need, and I accept the answer.",
+      "front_italic": null,
+      "back": "What do you need, and who could you ask?"
+    },
+    {
+      "number": "33",
+      "pillar": "Courage",
+      "front": "My nerves are a sign that this matters to me.",
+      "front_italic": null,
+      "back": "Where do you feel nervous, and what does that tell you matters?"
+    },
+    {
+      "number": "34",
+      "pillar": "Courage",
+      "front": "I keep my word to myself, even on the hard days.",
+      "front_italic": "hard days",
+      "back": "What promise to yourself can you keep today?"
+    },
+    {
+      "number": "35",
+      "pillar": "Courage",
+      "front": "I begin again without waiting to feel fearless.",
+      "front_italic": null,
+      "back": "What would you begin again if you did not have to feel fearless?"
+    },
+    {
+      "number": "36",
+      "pillar": "Courage",
+      "front": "I stand by what is right, calmly and without apology.",
+      "front_italic": null,
+      "back": "Where do you need to stand firm today, calmly?"
+    },
+    {
+      "number": "37",
+      "pillar": "Courage",
+      "front": "Every brave step I take makes the next one easier.",
+      "front_italic": null,
+      "back": "What brave step did you take recently? Give yourself credit."
+    },
+    {
+      "number": "38",
+      "pillar": "Courage",
+      "front": "I can be uncomfortable and still move forward.",
+      "front_italic": null,
+      "back": "What discomfort can you walk through today?"
+    },
+    {
+      "number": "39",
+      "pillar": "Courage",
+      "front": "I trust myself to handle whatever this day brings.",
+      "front_italic": null,
+      "back": "What has life already shown you that you can handle?"
+    },
+    {
+      "number": "40",
+      "pillar": "Gratitude",
+      "front": "I notice one good thing this morning, and I let it sink in.",
+      "front_italic": "sink in",
+      "back": "What is one good thing you can see or hear right now?"
+    },
+    {
+      "number": "41",
+      "pillar": "Gratitude",
+      "front": "I have enough for today, and today is what I have.",
+      "front_italic": null,
+      "back": "What do you already have that you often forget to notice?"
+    },
+    {
+      "number": "42",
+      "pillar": "Gratitude",
+      "front": "I am grateful for the small things that quietly hold me up.",
+      "front_italic": null,
+      "back": "Name three small things that helped you yesterday."
+    },
+    {
+      "number": "43",
+      "pillar": "Gratitude",
+      "front": "This ordinary day is a gift I get to pay attention to.",
+      "front_italic": "pay attention to",
+      "back": "What ordinary part of today could you enjoy a little more?"
+    },
+    {
+      "number": "44",
+      "pillar": "Gratitude",
+      "front": "I thank the people who make my life lighter.",
+      "front_italic": null,
+      "back": "Who made your life lighter recently? How could you thank them?"
+    },
+    {
+      "number": "45",
+      "pillar": "Gratitude",
+      "front": "I slow down long enough to see the good around me.",
+      "front_italic": null,
+      "back": "Look around the room. What is one thing you are glad is there?"
+    },
+    {
+      "number": "46",
+      "pillar": "Gratitude",
+      "front": "Gratitude turns what I have into more than enough.",
+      "front_italic": "more than enough",
+      "back": "What is something simple you are thankful for this morning?"
+    },
+    {
+      "number": "47",
+      "pillar": "Gratitude",
+      "front": "I appreciate my body for carrying me through each day.",
+      "front_italic": null,
+      "back": "Thank your body for one thing it did for you yesterday."
+    },
+    {
+      "number": "48",
+      "pillar": "Gratitude",
+      "front": "I find joy in simple moments, like warm light and fresh air.",
+      "front_italic": null,
+      "back": "Step outside or to a window. Notice the light for thirty seconds."
+    },
+    {
+      "number": "49",
+      "pillar": "Gratitude",
+      "front": "I remember how far I have come, and I give thanks for it.",
+      "front_italic": null,
+      "back": "What is one way you have grown in the past year?"
+    },
+    {
+      "number": "50",
+      "pillar": "Gratitude",
+      "front": "Good things are here, and I choose to notice them.",
+      "front_italic": null,
+      "back": "Write down one good thing before your day begins."
+    },
+    {
+      "number": "51",
+      "pillar": "Gratitude",
+      "front": "I let thankfulness soften the way I see this day.",
+      "front_italic": null,
+      "back": "Where could a little thankfulness change how you see today?"
+    },
+    {
+      "number": "52",
+      "pillar": "Gratitude",
+      "front": "I end this morning grateful, and I carry that into my day.",
+      "front_italic": null,
+      "back": "What will you carry with you from this morning?"
+    }
+  ]
+}

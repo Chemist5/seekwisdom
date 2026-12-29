@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate, orderedCategories, pageCount, paginate } from "@/lib/content";
 import type { Entry } from "@/lib/types";
+import { cleanText } from "@/lib/text";
 
 export function PostCard({ post }: { post: Entry }) {
   return (
@@ -11,7 +12,7 @@ export function PostCard({ post }: { post: Entry }) {
           <Image
             className="media"
             src={post.featuredImage}
-            alt={post.featuredAlt || ""}
+            alt={cleanText(post.featuredAlt || "")}
             width={post.featuredWidth || 800}
             height={post.featuredHeight || 520}
           />
@@ -21,7 +22,7 @@ export function PostCard({ post }: { post: Entry }) {
       </Link>
       <div className="card-copy">
         <h2>
-          <Link href={`/${post.slug}/`}>{post.title}</Link>
+          <Link href={`/${post.slug}/`}>{cleanText(post.title)}</Link>
         </h2>
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         {post.categories.length > 0 ? (
@@ -120,10 +121,10 @@ export function ResultList({ posts }: { posts: Entry[] }) {
           </Link>
           <div>
             <h2>
-              <Link href={`/${post.slug}/`}>{post.title}</Link>
+              <Link href={`/${post.slug}/`}>{cleanText(post.title)}</Link>
             </h2>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.excerpt ? <p>{post.excerpt}</p> : null}
+            {post.excerpt ? <p>{cleanText(post.excerpt)}</p> : null}
           </div>
         </article>
       ))}

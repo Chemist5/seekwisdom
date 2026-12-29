@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmailForm } from "@/components/EmailForm";
 import { formatDate, getEntry, orderedCategories, pages, posts, site } from "@/lib/content";
+import { cleanHtml, cleanText } from "@/lib/text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getEntry(slug);
   if (!entry) return {};
   return {
-    title: { absolute: entry.seoTitle },
-    description: entry.seoDescription,
+    title: { absolute: cleanText(entry.seoTitle) },
+    description: cleanText(entry.seoDescription),
     alternates: { canonical: `/${entry.slug}/` },
     openGraph: {
-      title: entry.seoTitle,
-      description: entry.seoDescription,
+      title: cleanText(entry.seoTitle),
+      description: cleanText(entry.seoDescription),
       url: `/${entry.slug}/`,
       type: entry.type === "post" ? "article" : "website",
       images: entry.featuredImage ? [{ url: entry.featuredImage, alt: entry.featuredAlt }] : undefined,
@@ -39,7 +40,7 @@ export default async function EntryPage({ params }: Props) {
       {entry.type === "post" ? (
         <header className="article-hero">
           <div className="article-hero-copy">
-            <h1>{entry.title}</h1>
+            <h1>{cleanText(entry.title)}</h1>
             <div className="meta">
               <Link href={`/author/${site.author.slug}/`}>{site.author.name}</Link>
               <time dateTime={entry.date}>{formatDate(entry.date)}</time>
@@ -68,11 +69,11 @@ export default async function EntryPage({ params }: Props) {
         </header>
       ) : (
         <header className="page-head page-shell tight">
-          <h1>{entry.title}</h1>
+          <h1>{cleanText(entry.title)}</h1>
         </header>
       )}
       <article className={entry.type === "page" ? "article-wrap page-content" : "article-wrap"}>
-        <div className="entry-content" dangerouslySetInnerHTML={{ __html: entry.contentHtml }} />
+        <div className="entry-content" dangerouslySetInnerHTML={{ __html: cleanHtml(entry.contentHtml) }} />
         {entry.slug === "contact" ? (
           <div className="contact-form">
             <EmailForm

@@ -1,8 +1,8 @@
 # Seek Wisdom
 
-Advice Worth Following. Static Next.js version of [Seek Wisdom](https://seekwisdom.co), ready to deploy on Vercel.
+A quiet daily place to seek wisdom. Next.js preview of the next seekwisdom.co site, ready for Vercel.
 
-The live WordPress site is unchanged. This project keeps the published posts, pages, and images so the same permalinks can be served from Vercel after DNS is pointed here. The home page is now an affirmations hub: daily quotes, YouTube sessions launching soon, a merch preview, and the 32-post archive.
+The live WordPress site is unchanged. This project keeps the published posts, pages, and images so the same permalinks can be served later. The home page is built around four rooms: Listen, Watch, Read, and Practice.
 
 ## Scripts
 
@@ -11,4 +11,4 @@ The live WordPress site is unchanged. This project keeps the published posts, pa
 - `npm run build`: production build
 - `python3 scripts/migrate.py`: re-fetch public WordPress content and images
 
-Content lives in `content/site.json`. Images live under `public/wp-content/uploads/`.
+Content lives in `content/site.json`. The 52 cards live in `content/affirmations-52.json`. Brand marks live in `public/brand/`.
