@@ -22,7 +22,7 @@ const sans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { absolute: "Seek Wisdom" },
-  description: "Tools to get your mind right every morning. A card, a notebook, and a few quiet minutes.",
+  description: "Practice wisdom every morning. Free wisdom, plus simple tools that keep the habit off your phone.",
   applicationName: site.name,
   alternates: {
     types: { "application/rss+xml": "/feed/" },
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     title: "Seek Wisdom",
-    description: "Tools to get your mind right every morning. A card, a notebook, and a few quiet minutes.",
+    description: "Practice wisdom every morning. Free wisdom, plus simple tools that keep the habit off your phone.",
     url: site.url,
   },
   twitter: {
     card: "summary_large_image",
     title: "Seek Wisdom",
-    description: "Tools to get your mind right every morning. A card, a notebook, and a few quiet minutes.",
+    description: "Practice wisdom every morning. Free wisdom, plus simple tools that keep the habit off your phone.",
   },
   icons: {
     icon: [

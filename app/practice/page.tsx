@@ -16,8 +16,8 @@ export default function PracticePage() {
   return (
     <main id="main" className="page-shell">
       <header className="page-head">
-        <h1>Shop</h1>
-        <p>The first goods. Coming soon.</p>
+        <h1>Tools for the morning</h1>
+        <p>Simple things that keep your practice off your phone. Coming soon.</p>
       </header>
       <Link href={`/practice/${deck.slug}/`} className="practice-deck">
         <ProductPicture src={deck.image} src800={deck.image800} alt={deck.alt} priority />

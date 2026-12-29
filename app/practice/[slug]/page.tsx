@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <main id="main" className="page-shell">
       <p className="crumb">
-        <Link href="/practice/">Shop</Link>
+        <Link href="/#tools">Tools</Link>
       </p>
       <article className="product-page">
         <div className="product-page-photo">

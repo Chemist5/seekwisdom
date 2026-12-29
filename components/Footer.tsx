@@ -4,17 +4,20 @@ import { FooterNav } from "@/components/Header";
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <Link href="/" className="footer-lockup" aria-label="Seek Wisdom home">
-          <img src="/brand/lockup-light.svg" alt="Seek Wisdom" width={220} height={52} />
-        </Link>
-        <p className="footer-line">A quiet place to seek wisdom, every morning.</p>
-        <FooterNav />
-        <div className="footer-links">
-          <Link href="/contact/">Contact</Link>
-          <Link href="/privacy-policy-2/">Privacy Policy</Link>
+      <div className="earth-container footer-grid">
+        <div>
+          <Link href="/" className="footer-lockup" aria-label="Seek Wisdom home">
+            <img src="/brand/lockup-light.svg" alt="Seek Wisdom" width={220} height={52} />
+          </Link>
+          <p className="footer-tagline">Practice wisdom every morning.</p>
         </div>
-        <p className="fine">Copyright 2026 Seek Wisdom</p>
+        <div className="footer-links-col">
+          <h3>Stay close</h3>
+          <FooterNav />
+        </div>
+      </div>
+      <div className="earth-container footer-bottom">
+        <span>© 2026 Seek Wisdom</span>
       </div>
     </footer>
   );

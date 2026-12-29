@@ -9,7 +9,7 @@ function firstCard(pillar: Pillar): Card {
 
 function CardFront({ card }: { card: Card }) {
   return (
-    <figure className="print-card">
+    <figure className="print-card" data-pillar={card.pillar.toLowerCase()}>
       <img src="/brand/mark-ink.svg" alt="" width={28} height={48} />
       <p className="print-card-pillar">{card.pillar}</p>
       <p className="print-card-front">
@@ -25,7 +25,7 @@ function CardFront({ card }: { card: Card }) {
 
 function CardBack({ card }: { card: Card }) {
   return (
-    <figure className="print-card print-card-back">
+    <figure className="print-card print-card-back" data-pillar={card.pillar.toLowerCase()}>
       <img src="/brand/mark-ink.svg" alt="" width={28} height={48} />
       <p className="print-card-pillar">Morning reflection</p>
       <p className="print-card-front">{card.back}</p>

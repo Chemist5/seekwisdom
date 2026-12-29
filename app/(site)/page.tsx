@@ -1,134 +1,244 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DailyCard } from "@/components/DailyCard";
-import { MorningSetPhoto } from "@/components/MorningSetPhoto";
-import { ShopGrid } from "@/components/ShopGrid";
+import { PracticeCard } from "@/components/PracticeCard";
+import { cards, dayIndex } from "@/lib/deck";
 import { pacificToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Seek Wisdom" },
-  description: "Tools to get your mind right every morning. A card, a notebook, and a few quiet minutes.",
+  title: { absolute: "Seek Wisdom | Practice wisdom every morning" },
+  description: "Practice wisdom every morning. Draw one card, flip it for a question, and write your answer.",
   alternates: { canonical: "/" },
 };
 
+const ARCHIVE = [
+  {
+    cat: "Journaling",
+    className: "cat-journaling",
+    title: "7 Benefits of Journaling",
+    desc: "Why writing things down helps your mind and your well-being.",
+    href: "https://seekwisdom.co/7-surprising-benefits-of-journaling/",
+  },
+  {
+    cat: "Mindset",
+    className: "cat-mindset",
+    title: "Why We Should Stop Using the Word “Should”",
+    desc: "A look at how one small word can weigh on your choices.",
+    href: "https://seekwisdom.co/the-word-should-shouldnt-exist/",
+  },
+  {
+    cat: "Affirmations",
+    className: "cat-affirmations",
+    title: "Change Your Thoughts, Change Your Life",
+    desc: "A beginner's guide to affirmations.",
+    href: "https://seekwisdom.co/change-your-thoughts-change-your-life/",
+  },
+  {
+    cat: "Gratitude",
+    className: "cat-gratitude",
+    title: "How to Practice Gratitude: 7 Simple Ways",
+    desc: "Easy ways to notice the good in an ordinary day.",
+    href: "https://seekwisdom.co/how-to-practice-gratitude-7-simple-ways/",
+  },
+];
+
 export default function HomePage() {
-  const { card, dateLabel } = pacificToday();
+  const { dateLabel } = pacificToday();
+  const startIndex = dayIndex(new Date());
 
   return (
     <main id="main" className="home-main">
-      <section className="sunrise-hero">
+      <section className="hero" id="today">
         <picture>
           <source media="(max-width: 720px)" srcSet="/images/hero/sunrise-800.webp" type="image/webp" />
-          <img
-            className="sunrise-hero-bg"
-            src="/images/hero/sunrise.webp"
-            alt=""
-            width={1600}
-            height={900}
-          />
+          <img className="hero-photo" src="/images/hero/sunrise.webp" alt="" width={1600} height={900} />
         </picture>
-        <div className="sunrise-shade" aria-hidden="true" />
-        <div className="sunrise-copy">
-          <h1>Tools to get your mind right every morning</h1>
-          <p>A card, a notebook, and a few quiet minutes before the day gets loud.</p>
-          <a className="btn-light" href="#shop">
-            Shop the tools
-          </a>
+        <div className="hero-wash" aria-hidden="true" />
+        <div className="earth-container hero-grid">
+          <div className="hero-copy">
+            <h1>Practice wisdom every morning.</h1>
+            <p className="hero-sub">Draw one card, flip it for a question, and write your answer.</p>
+          </div>
+          <div className="daily-card-wrap">
+            <PracticeCard cards={cards} startIndex={startIndex} dateLabel={dateLabel} />
+          </div>
         </div>
       </section>
 
-      <section className="home-section" id="shop" aria-labelledby="shop-heading">
-        <div className="section-inner">
-          <h2 id="shop-heading">Shop by shelf</h2>
-          <p className="lead">Affirmations, journals, and apparel. Coming soon.</p>
-          <ShopGrid />
-        </div>
-      </section>
-
-      <section className="goods-band" aria-labelledby="set-heading">
-        <div className="section-inner morning-set is-centered">
-          <MorningSetPhoto />
-          <div className="morning-set-copy">
-            <h2 id="set-heading">The Morning Set</h2>
-            <p className="lead">The deck and the Daily Notebook, made to sit together.</p>
+      <section className="bridge-band" aria-label="Why paper">
+        <div className="earth-container bridge-grid">
+          <div className="bridge-photo">
+            <img
+              src="/images/hero-ritual.jpg"
+              alt="Sunlit desk with a mug, a linen notebook, and a blank card on an oak stand"
+              width={1280}
+              height={720}
+            />
+          </div>
+          <div className="bridge-copy">
+            <span className="kicker">Why paper</span>
+            <h2>Your phone is where good ideas go to get buried.</h2>
             <p>
-              <Link className="text-link" href="/morning-set/">
-                See the Morning Set
-              </Link>
+              You can hear a great line at <strong>7 a.m.</strong> and forget it by <strong>7:05</strong> the second a
+              text pops up. Wisdom sticks when it sits in front of you, on paper.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="how-heading">
-        <div className="section-inner">
-          <h2 id="how-heading">How it works</h2>
-          <ol className="steps">
-            <li>
-              <h3>Draw a card</h3>
-              <p>One line for the morning. Read it once.</p>
-            </li>
-            <li>
-              <h3>Write one line</h3>
-              <p>Open the notebook and put the thought in your own words.</p>
-            </li>
-            <li>
-              <h3>Carry it with you</h3>
-              <p>Keep the line close for the rest of the day.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <figure className="studio-strip">
-        <picture>
-          <source media="(max-width: 720px)" srcSet="/images/hero/ritual-800.webp" type="image/webp" />
-          <img
-            src="/images/hero/ritual.webp"
-            alt="A morning table with a cup, a blank card on an oak stand, and a linen notebook"
-            width={1600}
-            height={900}
-          />
-        </picture>
-      </figure>
-
-      <section className="home-section" aria-labelledby="why-heading">
-        <div className="section-inner">
-          <h2 id="why-heading">Why Seek Wisdom</h2>
-          <ul className="why-points">
-            <li>
-              <h3>Made to be held</h3>
-              <p>Cotton card stock, a white oak stand, and a linen hardcover notebook.</p>
-            </li>
-            <li>
-              <h3>Written for this practice</h3>
-              <p>The affirmations are original lines, written for Seek Wisdom.</p>
-            </li>
-            <li>
-              <h3>Built for five minutes</h3>
-              <p>One card, one line, and a few quiet minutes before the day gets loud.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="home-section today-bottom" aria-labelledby="daily-heading">
-        <div className="section-inner today-bottom-inner">
-          <div>
-            <h2 id="daily-heading">Today&apos;s card</h2>
-            <p className="lead">A new line every morning. Read it, then keep going.</p>
+      <section className="archive-band" id="archive">
+        <div className="earth-container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">Read</span>
+              <h2>From the Seek Wisdom Archive</h2>
+              <p>Short reads on writing things down, clear thinking, and affirmations.</p>
+            </div>
+            <a className="text-link" href="https://seekwisdom.co" target="_blank" rel="noopener">
+              See the full archive
+            </a>
           </div>
-          <DailyCard card={card} dateLabel={dateLabel} headingId="daily-front" showLabel={false} />
+          <div className="archive-grid">
+            {ARCHIVE.map((item) => (
+              <a
+                key={item.href}
+                className={`archive-card ${item.className}`}
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+              >
+                <div className="archive-cat">{item.cat}</div>
+                <h3 className="archive-title">{item.title}</h3>
+                <p className="archive-desc">{item.desc}</p>
+                <span className="archive-read">Read</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="why-band">
-        <img src="/brand/mark-light.svg" alt="" width={72} height={122} />
-        <div>
-          <h2>A quiet start</h2>
-          <p>Get your mind right, then go live the day.</p>
+      <section className="steps-band" aria-label="How the morning practice works">
+        <div className="earth-container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">The practice</span>
+              <h2>Three small moves, every morning.</h2>
+            </div>
+          </div>
+          <div className="steps-grid">
+            <div className="step">
+              <div className="step-word">
+                <em>Draw.</em>
+              </div>
+              <p>Pick one card and set it where you will see it.</p>
+            </div>
+            <div className="step">
+              <div className="step-word">
+                <em>Write.</em>
+              </div>
+              <p>Flip it over and answer the question on the back.</p>
+            </div>
+            <div className="step">
+              <div className="step-word">
+                <em>Carry it.</em>
+              </div>
+              <p>Keep that one thought with you through the day.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tools-band" id="tools">
+        <div className="earth-container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">The tools</span>
+              <h2>Tools for the morning</h2>
+              <p>Simple things that keep your practice off your phone and on your desk.</p>
+            </div>
+          </div>
+
+          <div className="lead-grid">
+            <Link className="lead-card" href="/practice/deck/">
+              <div className="lead-img">
+                <img
+                  src="/images/products/deck-hero.webp"
+                  alt="Seek Wisdom 52 Card Daily Affirmation Deck in a linen box with an oak stand"
+                  width={1600}
+                  height={1200}
+                />
+              </div>
+              <div className="lead-body">
+                <div className="lead-top">
+                  <h3>52 Card Daily Affirmation Deck</h3>
+                  <span className="pill">Coming soon</span>
+                </div>
+                <p>Original affirmations across Clarity, Calm, Courage, and Gratitude, with a question on every back. Comes with an oak stand.</p>
+              </div>
+            </Link>
+            <Link className="lead-card" href="/practice/notebook/">
+              <div className="lead-img">
+                <img
+                  src="/images/products/notebook-hero.webp"
+                  alt="Seek Wisdom Daily Notebook in linen with a brass pen"
+                  width={1600}
+                  height={1200}
+                />
+              </div>
+              <div className="lead-body">
+                <div className="lead-top">
+                  <h3>Daily Notebook</h3>
+                  <span className="pill">Coming soon</span>
+                </div>
+                <p>A linen notebook for your morning answer. Made to sit right beside your card.</p>
+              </div>
+            </Link>
+          </div>
+
+          <div className="wear-head">
+            <h3>Wear the practice</h3>
+            <span>For slow mornings and morning walks.</span>
+          </div>
+          <div className="wear-grid">
+            <Link className="wear-card" href="/practice/cap/">
+              <div className="wear-img">
+                <img src="/images/products/cap-hero.webp" alt="Seek Wisdom Olive Cap with embroidered mark" width={1600} height={1200} />
+              </div>
+              <div className="wear-body">
+                <h4>Olive Cap</h4>
+                <p className="wear-note">Olive cotton twill with cream embroidery.</p>
+                <span className="pill">Coming soon</span>
+              </div>
+            </Link>
+            <Link className="wear-card" href="/practice/crewneck/">
+              <div className="wear-img">
+                <img
+                  src="/images/products/crewneck-hero.webp"
+                  alt="Seek Wisdom Cream Crewneck with olive mark"
+                  width={1600}
+                  height={1200}
+                />
+              </div>
+              <div className="wear-body">
+                <h4>Cream Crewneck</h4>
+                <p className="wear-note">Heavy cream crewneck with olive chest embroidery.</p>
+                <span className="pill">Coming soon</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="night-band" id="listen" aria-label="Listen">
+        <div className="earth-container night-inner">
+          <div className="night-text">
+            <span className="night-kicker">Listen</span>
+            <p className="night-line">Calm audio sessions are coming to YouTube</p>
+          </div>
+          <a className="night-link" href="https://www.youtube.com/@seekwisdom_co" target="_blank" rel="noopener">
+            Visit @seekwisdom_co on YouTube
+          </a>
         </div>
       </section>
     </main>

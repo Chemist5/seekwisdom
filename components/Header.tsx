@@ -4,16 +4,21 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
-const NAV = [
+const HOME_NAV = [
+  { href: "/#today", label: "Today's card" },
+  { href: "/#archive", label: "Read" },
+  { href: "/#tools", label: "Tools" },
+];
+
+const MORE_NAV = [
+  { href: "/about/", label: "About" },
   { href: "/practice/", label: "Shop" },
   { href: "/morning-set/", label: "The Morning Set" },
-  { href: "/about/", label: "About" },
 ];
 
 function isCurrent(pathname: string, href: string) {
-  if (href === "/practice/") {
-    return pathname.startsWith("/practice/") || pathname === "/merch/" || pathname === "/goods/";
-  }
+  if (href.startsWith("/#")) return false;
+  if (href === "/practice/") return pathname.startsWith("/practice/");
   return pathname === href || pathname.startsWith(href);
 }
 
@@ -24,24 +29,13 @@ export function Header({ name }: { name: string }) {
 
   return (
     <header className={overHero ? "site-header is-hero" : "site-header"}>
-      <div className="header-inner">
-        <Link href="/" className="logo" aria-label={name}>
-          <img
-            className="logo-lockup"
-            src={overHero ? "/brand/lockup-light.svg" : "/brand/lockup-ink.svg"}
-            alt="Seek Wisdom"
-            width={220}
-            height={48}
-          />
+      <div className="header-inner earth-header">
+        <Link href="/" className="logo" aria-label={name} onClick={() => setOpen(false)}>
+          <img className="logo-lockup" src="/brand/lockup-ink.svg" alt="Seek Wisdom" width={220} height={48} />
         </Link>
-        <nav className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Main Menu">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
+        <nav className="primary-nav desktop-nav" aria-label="Main Menu">
+          {HOME_NAV.map((item) => (
+            <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
@@ -55,6 +49,18 @@ export function Header({ name }: { name: string }) {
         >
           <span className="menu-bars" aria-hidden="true" />
         </button>
+        <nav className={open ? "primary-nav mobile-nav is-open" : "primary-nav mobile-nav"} aria-label="Site menu">
+          {[...HOME_NAV, ...MORE_NAV].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   );
@@ -64,7 +70,14 @@ export function FooterNav() {
   const pathname = usePathname();
   return (
     <nav className="footer-nav" aria-label="Footer">
-      {NAV.map((item) => (
+      <a href="mailto:seekwisdomco@gmail.com">seekwisdomco@gmail.com</a>
+      <a href="https://www.youtube.com/@seekwisdom_co" target="_blank" rel="noopener">
+        YouTube
+      </a>
+      <a href="https://seekwisdom.co" target="_blank" rel="noopener">
+        Archive
+      </a>
+      {MORE_NAV.map((item) => (
         <Link
           key={item.href}
           href={item.href}
@@ -73,9 +86,6 @@ export function FooterNav() {
           {item.label}
         </Link>
       ))}
-      <Link href="/archive/" aria-current={pathname === "/archive/" ? "page" : undefined}>
-        Archive
-      </Link>
     </nav>
   );
 }

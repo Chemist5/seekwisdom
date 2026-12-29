@@ -26,7 +26,7 @@ export default function AboutPage() {
       </figure>
       <section className="about-block">
         <h2>Why Seek Wisdom exists</h2>
-        <p>Some mornings your head is loud. Seek Wisdom makes a few quiet tools for the start of the day. One card. One line. Then you go live it.</p>
+        <p>Seek Wisdom is a daily practice. Free wisdom every morning, plus simple tools that keep the habit off your phone.</p>
       </section>
       <section className="about-block">
         <h2>What we make</h2>
