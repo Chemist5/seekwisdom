@@ -3,31 +3,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { rooms } from "@/lib/rooms";
 
-const EXTRA = [
+const NAV = [
+  { href: "/practice/", label: "Shop" },
+  { href: "/morning-set/", label: "The Morning Set" },
   { href: "/about/", label: "About" },
-  { href: "/archive/", label: "Archive" },
 ];
 
 function isCurrent(pathname: string, href: string) {
-  if (href === "/read/") {
-    return (
-      pathname === "/read/" ||
-      pathname === "/archive/" ||
-      pathname === "/articles/" ||
-      pathname === "/quotes/" ||
-      pathname.startsWith("/page/") ||
-      pathname.startsWith("/category/") ||
-      pathname.startsWith("/tag/") ||
-      pathname.startsWith("/author/")
-    );
-  }
   if (href === "/practice/") {
     return pathname.startsWith("/practice/") || pathname === "/merch/" || pathname === "/goods/";
-  }
-  if (href === "/watch/") {
-    return pathname === "/watch/" || pathname === "/youtube/" || pathname === "/videos/";
   }
   return pathname === href || pathname.startsWith(href);
 }
@@ -35,31 +20,26 @@ function isCurrent(pathname: string, href: string) {
 export function Header({ name }: { name: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const overHero = pathname === "/";
 
   return (
-    <header className="site-header">
+    <header className={overHero ? "site-header is-hero" : "site-header"}>
       <div className="header-inner">
         <Link href="/" className="logo" aria-label={name}>
-          <img src="/brand/mark-ink.svg" alt="" width={28} height={48} />
-          <span>Seek Wisdom</span>
+          <img
+            className="logo-lockup"
+            src={overHero ? "/brand/lockup-light.svg" : "/brand/lockup-ink.svg"}
+            alt="Seek Wisdom"
+            width={220}
+            height={48}
+          />
         </Link>
         <nav className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Main Menu">
-          {rooms.map((item) => (
+          {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.name}
-            </Link>
-          ))}
-          {EXTRA.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="nav-extra"
-              aria-current={pathname === item.href ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -84,15 +64,18 @@ export function FooterNav() {
   const pathname = usePathname();
   return (
     <nav className="footer-nav" aria-label="Footer">
-      {rooms.map((item) => (
+      {NAV.map((item) => (
         <Link
           key={item.href}
           href={item.href}
           aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
         >
-          {item.name}
+          {item.label}
         </Link>
       ))}
+      <Link href="/archive/" aria-current={pathname === "/archive/" ? "page" : undefined}>
+        Archive
+      </Link>
     </nav>
   );
 }

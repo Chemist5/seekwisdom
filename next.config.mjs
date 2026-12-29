@@ -18,6 +18,8 @@ const nextConfig = {
       { source: "/videos/", destination: "/watch/", permanent: false },
       { source: "/quotes", destination: "/read/", permanent: false },
       { source: "/quotes/", destination: "/read/", permanent: false },
+      { source: "/shop", destination: "/practice/", permanent: false },
+      { source: "/shop/", destination: "/practice/", permanent: false },
     ];
   },
 };

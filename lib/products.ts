@@ -8,6 +8,7 @@ export type Product = {
   image800: string;
   alt: string;
   featured?: boolean;
+  shelf: "Affirmations" | "Journals" | "Apparel";
 };
 
 export const products: Product[] = [
@@ -17,15 +18,16 @@ export const products: Product[] = [
     short: "Daily deck",
     line: "One card for each morning. A quiet oak stand. A linen box.",
     details: [
-      "52 cards, one for each week of practice across the year.",
+      "52 cards on 400 gsm uncoated cotton stock.",
       "Four pillars: Clarity, Calm, Courage, and Gratitude.",
-      "Oak wood stand for the card of the day.",
+      "Natural white oak stand for the card of the day.",
       "Linen lift lid box to hold the deck and stand.",
     ],
     image: "/images/products/deck-hero.webp",
     image800: "/images/products/deck-hero-800.webp",
     alt: "Seek Wisdom affirmation deck in a linen box beside an oak stand holding today's card",
     featured: true,
+    shelf: "Affirmations",
   },
   {
     slug: "notebook",
@@ -40,6 +42,7 @@ export const products: Product[] = [
     image: "/images/products/notebook-hero.webp",
     image800: "/images/products/notebook-hero-800.webp",
     alt: "Oatmeal linen Daily Notebook with the Seek Wisdom mark and a brass pen",
+    shelf: "Journals",
   },
   {
     slug: "cap",
@@ -54,6 +57,7 @@ export const products: Product[] = [
     image: "/images/products/cap-hero.webp",
     image800: "/images/products/cap-hero-800.webp",
     alt: "Washed olive Seek Wisdom cap on warm stone beside linen cloth",
+    shelf: "Apparel",
   },
   {
     slug: "crewneck",
@@ -68,6 +72,7 @@ export const products: Product[] = [
     image: "/images/products/crewneck-hero.webp",
     image800: "/images/products/crewneck-hero-800.webp",
     alt: "Folded cream Seek Wisdom crewneck on warm stone",
+    shelf: "Apparel",
   },
 ];
 

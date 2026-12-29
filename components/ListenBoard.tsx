@@ -11,10 +11,7 @@ function TrackList({ title, tracks }: { title: string; tracks: Track[] }) {
               <h3>{track.title}</h3>
               <p>{track.line}</p>
             </div>
-            <p className="coming-soon">{track.length}</p>
-            <button className="play-button" type="button" disabled aria-label={`${track.title} coming soon`}>
-              Play
-            </button>
+            <p className="soon-pill ink">Coming soon</p>
           </li>
         ))}
       </ul>
@@ -25,14 +22,6 @@ function TrackList({ title, tracks }: { title: string; tracks: Track[] }) {
 export function ListenBoard() {
   return (
     <div className="listen-board">
-      <div className="player-shell" aria-hidden="true">
-        <p className="label">Player</p>
-        <p className="player-title">Audio is on the way</p>
-        <div className="player-bar">
-          <span />
-        </div>
-        <p className="fine">No tracks are ready to play yet. The list below is the plan.</p>
-      </div>
       <TrackList title="Success affirmations" tracks={successTracks} />
       <TrackList title="Calm affirmations" tracks={calmTracks} />
     </div>

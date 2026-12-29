@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <main id="main" className="page-shell">
       <p className="crumb">
-        <Link href="/practice/">Practice</Link>
+        <Link href="/practice/">Shop</Link>
       </p>
       <article className="product-page">
         <div className="product-page-photo">
@@ -43,8 +43,8 @@ export default async function ProductPage({ params }: Props) {
               <li key={detail}>{detail}</li>
             ))}
           </ul>
-          <p className="coming-soon">Coming soon</p>
-          <p>No price yet. This is a preview of the first goods.</p>
+          <p className="soon-pill ink">Coming soon</p>
+          <p>No price yet.</p>
           {product.slug === "deck" ? (
             <figure className="card-board">
               <img

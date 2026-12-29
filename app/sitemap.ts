@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/watch/` },
     { url: `${site.url}/read/` },
     { url: `${site.url}/practice/` },
+    { url: `${site.url}/morning-set/` },
+    { url: `${site.url}/about/` },
     ...products.map((product) => ({ url: `${site.url}/practice/${product.slug}/` })),
     { url: `${site.url}/archive/` },
     { url: `${site.url}/articles/` },

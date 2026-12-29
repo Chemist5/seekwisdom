@@ -1,19 +1,26 @@
-import { watchItems } from "@/lib/watch";
+const themes = [
+  "Daily discipline",
+  "Purpose and work",
+  "A calm mind",
+  "Seek Wisdom morning films",
+];
 
 export function WatchBoard() {
   return (
-    <ul className="watch-grid">
-      {watchItems.map((item) => (
-        <li key={item.id} className="watch-card">
-          <div className="watch-frame">
-            <img src="/brand/mark-light.svg" alt="" width={42} height={72} />
-            <p className="coming-soon">Coming soon</p>
-          </div>
-          <p className="label">{item.kind}</p>
-          <h2>{item.title}</h2>
-          <p>{item.line}</p>
-        </li>
-      ))}
-    </ul>
+    <section className="watch-panel">
+      <picture>
+        <source media="(max-width: 720px)" srcSet="/images/hero/cosmic-800.webp" type="image/webp" />
+        <img src="/images/hero/cosmic.webp" alt="A warm night sky over a quiet horizon" width={1600} height={900} />
+      </picture>
+      <div className="watch-panel-copy">
+        <h2>Films are coming</h2>
+        <p>Official talks and Seek Wisdom films will live here. Planned themes:</p>
+        <ul>
+          {themes.map((theme) => (
+            <li key={theme}>{theme}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

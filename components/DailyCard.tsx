@@ -1,68 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { AffirmationText } from "@/components/AffirmationText";
-import {
-  FALLBACK_ZONE,
-  cardForDate,
-  cards,
-  dayIndex,
-  formatZonedDate,
-  visitorTimeZone,
-} from "@/lib/deck";
+import { cards, type Card } from "@/lib/deck";
 
 export function DailyCard({
+  card,
+  dateLabel,
   headingId = "daily-heading",
-  headingLevel = "h1",
+  headingLevel = "h2",
+  showIntro = false,
+  showLabel = true,
 }: {
+  card: Card;
+  dateLabel: string;
   headingId?: string;
   headingLevel?: "h1" | "h2";
+  showIntro?: boolean;
+  showLabel?: boolean;
 }) {
-  const [timeZone, setTimeZone] = useState(FALLBACK_ZONE);
-  const [index, setIndex] = useState(() => dayIndex(new Date(), cards.length, FALLBACK_ZONE));
-  const [dateLabel, setDateLabel] = useState(() => formatZonedDate(new Date(), FALLBACK_ZONE));
   const [showBack, setShowBack] = useState(false);
-
-  useEffect(() => {
-    const zone = visitorTimeZone();
-    const now = new Date();
-    setTimeZone(zone);
-    setIndex(dayIndex(now, cards.length, zone));
-    setDateLabel(formatZonedDate(now, zone));
-  }, []);
-
-  const card = cards[index] ?? cardForDate(new Date(), timeZone);
+  const current = cards.find((item) => item.number === card.number) ?? card;
+  const Heading = headingLevel;
 
   return (
-    <article className="daily-card" aria-labelledby={headingId}>
+    <article className="daily-card" id="today" aria-labelledby={headingId}>
       <div className="daily-card-top">
         <img src="/brand/mark-ink.svg" alt="" width={36} height={62} />
-        <p className="label">{card.pillar}</p>
+        {showLabel ? <p className="label">Today&apos;s card</p> : <span />}
       </div>
+      {showIntro ? <p className="daily-intro">Start here. Read it once. Let it sit for a breath.</p> : null}
       {showBack ? (
-        <p className="daily-back">{card.back}</p>
+        <p className="daily-back">{current.back}</p>
       ) : (
-        headingLevel === "h1" ? (
-          <h1 id={headingId} className="daily-front">
-            <AffirmationText card={card} />
-          </h1>
-        ) : (
-          <h2 id={headingId} className="daily-front">
-            <AffirmationText card={card} />
-          </h2>
-        )
+        <Heading id={headingId} className="daily-front">
+          <AffirmationText card={current} />
+        </Heading>
       )}
       <p className="daily-meta">
-        {dateLabel}
-        <span aria-hidden="true"> · </span>
-        Card {card.number}
+        {current.pillar}, card {Number(current.number)}
+        <span className="sr-only">. {dateLabel}</span>
       </p>
       <div className="daily-actions">
         <button className="text-button" type="button" onClick={() => setShowBack((value) => !value)}>
           {showBack ? "See the line" : "See the question"}
         </button>
-        <CopyButton text={showBack ? card.back : card.front} />
+        <CopyButton text={showBack ? current.back : current.front} />
       </div>
     </article>
   );

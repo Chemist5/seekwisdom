@@ -9,7 +9,7 @@ import { cleanHtml, cleanText } from "@/lib/text";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [...posts, ...pages].map((entry) => ({ slug: entry.slug }));
+  return [...posts, ...pages].filter((entry) => entry.slug !== "about").map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EntryPage({ params }: Props) {
   const { slug } = await params;
   const entry = getEntry(slug);
-  if (!entry) notFound();
+  if (!entry || slug === "about") notFound();
 
   return (
     <main id="main">
