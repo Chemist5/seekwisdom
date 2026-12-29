@@ -48,7 +48,9 @@ img, picture { max-width: 100%; height: auto; }
   outline-offset: 3px;
 }
 
-input, textarea, button { caret-color: var(--olive); }
+input, textarea, button { font-family: inherit; caret-color: var(--olive); }
+textarea::placeholder,
+input::placeholder { font-family: inherit; }
 
 .skip-link {
   position: absolute;
@@ -1909,12 +1911,13 @@ body {
   border-radius: 10px;
   background: #fffdf8;
   padding: 10px 14px;
+  font-family: inherit;
   font-size: 16px;
   line-height: 1.45;
   color: var(--ink);
 }
 
-.card-answer textarea::placeholder { color: #6e6457; }
+.card-answer textarea::placeholder { font-family: inherit; color: #6e6457; }
 
 .card-answer .answer-note {
   margin: 6px 0 0;
