@@ -27,7 +27,7 @@ function CardBack({ card }: { card: Card }) {
   return (
     <figure className="print-card print-card-back" data-pillar={card.pillar.toLowerCase()}>
       <img src="/brand/mark-ink.svg" alt="" width={28} height={48} />
-      <p className="print-card-pillar">Morning reflection</p>
+      <p className="print-card-pillar">On the back</p>
       <p className="print-card-front">{card.back}</p>
       <p className="print-card-brand">{card.pillar}</p>
       <figcaption>
@@ -44,7 +44,7 @@ export function CardGallery() {
   return (
     <section className="card-gallery" aria-labelledby="card-gallery-heading">
       <h2 id="card-gallery-heading">The cards</h2>
-      <p className="lead">One card from each pillar, and the question on the back.</p>
+      <p className="lead">One card from each pillar, and the line on the back.</p>
       <div className="card-gallery-grid">
         {fronts.map((card) => (
           <CardFront key={card.number} card={card} />

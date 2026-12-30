@@ -47,7 +47,7 @@ export function PracticeCard({
             {showingBack ? "Show the front" : "Flip the card"}
           </button>
           <button className="card-btn secondary" type="button" onClick={drawAnother}>
-            Draw another card
+            New card
           </button>
         </div>
         <div className="card-answer">

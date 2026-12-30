@@ -50,18 +50,27 @@ export default function HomePage() {
   return (
     <main id="main" className="home-main">
       <section className="hero" id="today">
-        <picture>
-          <source media="(max-width: 720px)" srcSet="/images/hero/sunrise-800.webp" type="image/webp" />
-          <img className="hero-photo" src="/images/hero/sunrise.webp" alt="" width={1600} height={900} />
+        <picture className="hero-layer-bg">
+          <source media="(max-width: 960px)" srcSet="/images/hero/hero-sunrise-mobile.jpg" />
+          <img src="/images/hero/hero-sunrise-framed.jpg" alt="" width={1280} height={610} />
         </picture>
-        <div className="hero-wash" aria-hidden="true" />
-        <div className="earth-container hero-grid">
-          <div className="hero-copy">
-            <h1>Practice wisdom every morning.</h1>
-            <p className="hero-sub">Draw one card, flip it for a question, and write your answer.</p>
-          </div>
-          <div className="daily-card-wrap">
-            <PracticeCard cards={cards} startIndex={startIndex} dateLabel={dateLabel} />
+        <div className="hero-title-layer">
+          <h1 className="hero-display-title">Seek Wisdom</h1>
+        </div>
+        <picture className="hero-layer-fg">
+          <source media="(max-width: 960px)" srcSet="/images/hero/hero-mountains-cutout-mobile.png" />
+          <img src="/images/hero/hero-mountains-cutout-framed.png" alt="" width={1280} height={610} />
+        </picture>
+        <div className="hero-ground-veil" aria-hidden="true" />
+        <div className="earth-container hero-fg-content">
+          <div className="hero-bottom-grid">
+            <div className="hero-left-copy">
+              <p className="hero-tagline">Practice wisdom every morning.</p>
+              <p className="hero-subline">Draw a card. Write one line. Carry it.</p>
+            </div>
+            <div className="daily-card-wrap">
+              <PracticeCard cards={cards} startIndex={startIndex} dateLabel={dateLabel} />
+            </div>
           </div>
         </div>
       </section>

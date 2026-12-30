@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 
 const HOME_NAV = [
   { href: "/#today", label: "Today's card" },
-  { href: "/#archive", label: "Read" },
   { href: "/#tools", label: "Tools" },
 ];
 
@@ -14,6 +13,7 @@ const MORE_NAV = [
   { href: "/about/", label: "About" },
   { href: "/practice/", label: "Shop" },
   { href: "/morning-set/", label: "The Morning Set" },
+  { href: "/archive/", label: "Archive" },
 ];
 
 function isCurrent(pathname: string, href: string) {
@@ -50,7 +50,7 @@ export function Header({ name }: { name: string }) {
           <span className="menu-bars" aria-hidden="true" />
         </button>
         <nav className={open ? "primary-nav mobile-nav is-open" : "primary-nav mobile-nav"} aria-label="Site menu">
-          {[...HOME_NAV, ...MORE_NAV].map((item) => (
+          {MORE_NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -77,7 +77,7 @@ export function FooterNav() {
       <a href="https://seekwisdom.co" target="_blank" rel="noopener">
         Archive
       </a>
-      {MORE_NAV.map((item) => (
+      {MORE_NAV.filter((item) => item.href !== "/archive/").map((item) => (
         <Link
           key={item.href}
           href={item.href}

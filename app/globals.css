@@ -48,7 +48,7 @@ img, picture { max-width: 100%; height: auto; }
   outline-offset: 3px;
 }
 
-input, textarea, button { font-family: inherit; caret-color: var(--olive); }
+input, textarea, button { font: inherit; caret-color: var(--olive); }
 textarea::placeholder,
 input::placeholder { font-family: inherit; }
 
@@ -2474,4 +2474,302 @@ body {
   .night-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
   .night-text { flex-direction: column; align-items: flex-start; gap: 6px; }
   .night-line { font-size: 28px; }
+}
+
+/* V4.2 depth hero */
+.site-header.is-hero {
+  position: absolute;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.site-header.is-hero .menu-toggle {
+  border: 1.5px solid rgba(30, 27, 23, 0.35);
+  background: rgba(247, 243, 235, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 860px;
+  max-height: 940px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+  background: #f3d9a8;
+  color: #1e1b17;
+  overflow: hidden;
+}
+
+.hero-layer-bg,
+.hero-layer-fg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}
+
+.hero-layer-bg img,
+.hero-layer-fg img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+}
+
+.hero-layer-bg { z-index: 1; }
+
+.hero-title-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.hero h1.hero-display-title {
+  margin: 0;
+  max-width: none;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(118px, 14.2vw, 206px);
+  line-height: 0.82;
+  letter-spacing: -0.028em;
+  color: #1e1b17;
+  white-space: nowrap;
+  text-align: center;
+  transform: translateY(11%);
+}
+
+.hero-layer-fg { z-index: 4; }
+
+.hero-ground-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 14, 10, 0) 64%,
+    rgba(18, 14, 10, 0.22) 84%,
+    rgba(16, 13, 10, 0.44) 100%
+  );
+}
+
+.hero .earth-container.hero-fg-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-bottom: 50px;
+  padding-top: 16px;
+}
+
+.hero-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 436px);
+  gap: 48px;
+  align-items: end;
+}
+
+.hero-left-copy {
+  max-width: 34ch;
+  padding-bottom: 8px;
+}
+
+.hero-tagline {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.15;
+  color: #fffbf2;
+  text-shadow: 0 2px 18px rgba(14, 10, 6, 0.55);
+}
+
+.hero-subline {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #fffbf2;
+  text-shadow: 0 1px 14px rgba(14, 10, 6, 0.65);
+}
+
+.hero .daily-card-wrap { display: flex; justify-content: flex-end; }
+
+.hero .daily-card {
+  --pillar: #2f5670;
+  --pillar-wash: rgba(47, 86, 112, 0.1);
+  width: 100%;
+  max-width: 436px;
+  background: rgba(247, 243, 235, 0.78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  color: #1e1b17;
+  border-radius: 18px;
+  padding: 11px;
+  border: 1px solid rgba(255, 253, 248, 0.68);
+  box-shadow: 0 26px 58px rgba(36, 22, 8, 0.24), 0 4px 14px rgba(36, 22, 8, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+}
+
+.hero .daily-card[data-pillar="clarity"] { --pillar: #2f5670; --pillar-wash: rgba(47, 86, 112, 0.1); }
+.hero .daily-card[data-pillar="calm"] { --pillar: #3f4a3c; --pillar-wash: rgba(63, 74, 60, 0.11); }
+.hero .daily-card[data-pillar="courage"] { --pillar: #6b4a30; --pillar-wash: rgba(107, 74, 48, 0.1); }
+.hero .daily-card[data-pillar="gratitude"] { --pillar: #7e4352; --pillar-wash: rgba(126, 67, 82, 0.1); }
+
+.hero .daily-card::before { height: 5px; }
+
+.hero .daily-card-inner {
+  border: 1px solid rgba(107, 74, 48, 0.22);
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: rgba(255, 253, 248, 0.24);
+}
+
+.hero .card-top { margin-bottom: 6px; }
+.hero .card-today { color: #3e372f; }
+.hero .card-mark { height: 26px; }
+.hero .card-meta { margin-bottom: 6px; }
+.hero .card-side-label { margin-bottom: 4px; }
+.hero .card-face { min-height: 90px; padding: 6px 8px; }
+.hero .card-quote { font-size: 23px; line-height: 1.24; color: #1e1b17; }
+.hero .card-quote.is-back { font-size: 21px; }
+.hero .card-actions { margin-top: 10px; gap: 10px; }
+.hero .card-btn { padding: 10px 12px; font-size: 15px; min-height: 44px; white-space: nowrap; }
+.hero .card-btn:not(.secondary) { color: #fffbf2; }
+.hero .card-btn.secondary {
+  background: rgba(255, 253, 248, 0.68);
+  color: #1e1b17;
+  border-color: rgba(30, 27, 23, 0.28);
+}
+.hero .card-btn.secondary:hover {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: #1e1b17;
+}
+.hero .card-answer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(107, 74, 48, 0.22);
+}
+.hero .card-answer label { font-size: 14px; margin-bottom: 6px; }
+.hero .card-answer textarea {
+  min-height: 46px;
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(107, 74, 48, 0.28);
+  color: #1e1b17;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.hero .card-answer textarea::placeholder { color: #4a4239; opacity: 1; }
+.hero .card-answer .answer-note { font-size: 14px; color: #3e372f; margin-top: 5px; }
+
+.step:nth-child(1) { background: #3f4a3c; }
+.step:nth-child(2) { background: #8a6440; }
+.step:nth-child(3) { background: #4e3826; }
+.step .step-word,
+.step .step-word em,
+.step p { color: #f7f3eb; }
+
+@media (max-width: 960px) {
+  .hero {
+    height: auto;
+    min-height: 860px;
+    max-height: none;
+    justify-content: flex-start;
+    padding-top: 242px;
+  }
+  .hero-layer-bg img,
+  .hero-layer-fg img { object-position: 60% 0%; }
+  .hero-title-layer {
+    top: 0;
+    height: 194px;
+    padding: 0 12px;
+  }
+  .hero h1.hero-display-title {
+    font-size: clamp(54px, 15.6vw, 92px);
+    line-height: 0.84;
+    transform: translateY(15%);
+  }
+  .hero-ground-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 14, 10, 0) 19%,
+      rgba(18, 14, 10, 0.28) 29%,
+      rgba(18, 14, 10, 0.16) 46%,
+      rgba(16, 13, 10, 0.34) 100%
+    );
+  }
+  .hero .earth-container.hero-fg-content { padding-bottom: 24px; padding-top: 0; }
+  .hero-bottom-grid { grid-template-columns: 1fr; gap: 16px; }
+  .hero-left-copy {
+    padding: 12px 16px;
+    max-width: none;
+    background: rgba(247, 243, 235, 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+  }
+  .hero-tagline {
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: #1e1b17;
+    text-shadow: none;
+  }
+  .hero-subline {
+    font-size: 16px;
+    color: #1e1b17;
+    text-shadow: none;
+    font-weight: 600;
+  }
+  .hero .daily-card-wrap { justify-content: center; }
+  .hero .daily-card { max-width: 100%; padding: 10px; }
+  .hero .daily-card-inner { padding: 14px 16px; }
+  .hero .card-face { min-height: 82px; padding: 6px; }
+  .hero .card-quote { font-size: 22px; }
+  .hero .card-quote.is-back { font-size: 20px; }
+  .hero .card-answer textarea { min-height: 44px; }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 844px;
+    padding-top: 234px;
+  }
+  .hero-title-layer { height: 190px; }
+  .hero h1.hero-display-title {
+    font-size: clamp(54px, 16vw, 66px);
+    transform: translateY(15%);
+  }
+}
+
+@media (max-width: 375px) {
+  .hero {
+    min-height: 780px;
+    padding-top: 214px;
+  }
+  .hero-title-layer { height: 174px; }
+  .hero h1.hero-display-title {
+    font-size: 56px;
+    transform: translateY(15%);
+  }
+  .hero-tagline { font-size: 22px; }
+  .hero-subline { font-size: 15px; }
+  .hero .daily-card-inner { padding: 12px 14px; }
+  .hero .card-quote { font-size: 20px; }
 }
